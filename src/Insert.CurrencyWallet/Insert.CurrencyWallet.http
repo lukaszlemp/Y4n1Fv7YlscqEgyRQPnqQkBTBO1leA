@@ -1,0 +1,6 @@
+@Insert.CurrencyWallet_HostAddress = http://localhost:8080
+
+GET {{Insert.CurrencyWallet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

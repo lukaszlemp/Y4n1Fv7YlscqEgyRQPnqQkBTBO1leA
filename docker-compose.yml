@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: pg-wallet
+    restart: always
+    environment:
+      POSTGRES_USER: dbuser
+      POSTGRES_PASSWORD: dbpassword
+      POSTGRES_DB: currency_wallet
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: my_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8083:80"
+    depends_on:
+      - postgres
+ 
+  insert.currencywallet:
+    image: ${DOCKER_REGISTRY-}insertcurrencywallet
+    build:
+      context: .
+      dockerfile: src/Insert.CurrencyWallet/Dockerfile
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    environment:
+        - ASPNETCORE_URLS=http://+:8080
+
+volumes:
+  pgdata:
