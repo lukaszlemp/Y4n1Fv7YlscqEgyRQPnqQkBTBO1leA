@@ -8,10 +8,9 @@ internal class CurrencyWalletDbContext : DbContext, IUnitOfWork
 {
     public DbSet<ExchangeRates> ExchangeRates { get; private set; }
 
-    public CurrencyWalletDbContext(DbContextOptions options)
+    public CurrencyWalletDbContext(DbContextOptions<CurrencyWalletDbContext> options)
      : base(options)
     {
-       
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

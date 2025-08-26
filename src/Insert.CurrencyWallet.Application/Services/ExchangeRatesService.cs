@@ -28,10 +28,12 @@ internal class ExchangeRatesService : IExchangeRatesService
         if (currentExchangeRates is null)
         {
             currentExchangeRates = newEntityObj;
+            await exchangeRatesRepository.Add(currentExchangeRates, cancellationToken);
         }
-        else
+        else if (currentExchangeRates.Date != newEntityObj.Date) //Do update only when there are new exchange rates
         {
-            currentExchangeRates.UpdateRates(newExchangeRates.EffectiveDate, newEntityObj.Rates);
+            currentExchangeRates.UpdateRates(newEntityObj.Date, newEntityObj.Rates);
+            exchangeRatesRepository.Update(currentExchangeRates);
         }
 
         _cachedExchangeRates = newExchangeRates;

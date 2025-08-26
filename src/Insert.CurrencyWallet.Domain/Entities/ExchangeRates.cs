@@ -18,13 +18,13 @@ public class ExchangeRates
 
     public ExchangeRates(DateTime date, IEnumerable<ExchangeRateItemVo> rates)
     {
-        Date = date;
+        Date = date.ToUniversalTime();
         Rates = rates.ToList();
     }
     
     public void UpdateRates(DateTime date, IEnumerable<ExchangeRateItemVo> rates)
     {
-        Date = date;
+        Date = date.ToUniversalTime();
         Rates = rates.ToList();
     }
 
