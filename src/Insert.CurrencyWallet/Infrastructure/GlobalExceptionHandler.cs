@@ -1,3 +1,4 @@
+using Insert.CurrencyWallet.Domain;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,11 +19,21 @@ internal class GlobalExceptionHandler : IExceptionHandler
     {
         _logger.LogError(exception, "Unhandled exception occurred while processing request to {Path}", httpContext.Request.Path);
 
-        var problemDetails = new ProblemDetails()
+        var problemDetails = exception switch
         {
-            Status = StatusCodes.Status500InternalServerError,
-            Title = "Error",
-            Instance = httpContext.Request.Path
+            DomainException de => new ProblemDetails()
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Domain Error",
+                Detail = de.Message,
+                Instance = httpContext.Request.Path
+            },
+            _ => new ProblemDetails()
+            {
+                Status = StatusCodes.Status500InternalServerError,
+                Title = "Error",
+                Instance = httpContext.Request.Path
+            }
         };
 
         if (_env.IsDevelopment())
