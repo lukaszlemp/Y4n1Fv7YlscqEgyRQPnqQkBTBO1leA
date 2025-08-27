@@ -32,7 +32,7 @@ public class WalletBalance
             throw new DomainException("Deposit amount must be greater than 0");
         }
 
-        Amount += Math.Round(amount, 2);
+        Amount += Math.Round(amount, CurrencyIso4217Helper.GetCurrencyDecimals(CurrencyCode));
     }
 
     public void Withdraw(decimal amount)
@@ -42,6 +42,6 @@ public class WalletBalance
             throw new DomainException($"Insufficient funds for currency {CurrencyCode}");
         }
 
-        Amount -= Math.Round(amount, 2);
+        Amount -= Math.Round(amount, CurrencyIso4217Helper.GetCurrencyDecimals(CurrencyCode));
     }
 }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using FluentValidation;
 
 namespace Insert.CurrencyWallet.Infrastructure;
 
@@ -19,7 +20,7 @@ internal class GlobalExceptionHandler : IExceptionHandler
 
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
-        _logger.LogError(exception, "Unhandled exception occurred while processing request to {Path}", httpContext.Request.Path);
+        _logger.LogError(exception, "Unhandled exception occurred while processing request to {path}", httpContext.Request.Path);
 
         var problemDetails = CreateProblemDetails(exception);
         problemDetails.Instance = httpContext.Request.Path;
@@ -48,12 +49,18 @@ internal class GlobalExceptionHandler : IExceptionHandler
                 Status = StatusCodes.Status404NotFound,
                 Title = "Not Found",
             },
+            ValidationException _ => new ProblemDetails()
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Validation Error",
+            },
             _ => new ProblemDetails()
             {
                 Status = StatusCodes.Status500InternalServerError,
                 Title = "Error",
             }
         };
+
         problemDetails.Detail = exception.Message;
 
         if (_env.IsDevelopment()) //overwrite details in development environment
@@ -61,7 +68,6 @@ internal class GlobalExceptionHandler : IExceptionHandler
             problemDetails.Title = exception.Message;
             problemDetails.Detail = exception.StackTrace;
         }
-
    
         return problemDetails;
     }

@@ -3,6 +3,7 @@ using Insert.CurrencyWallet.Application.Commands.Convert;
 using Insert.CurrencyWallet.Application.Commands.CreateWallet;
 using Insert.CurrencyWallet.Application.Commands.Deposit;
 using Insert.CurrencyWallet.Application.Commands.Withdraw;
+using Insert.CurrencyWallet.Application.Queries.GetWallet;
 using Insert.CurrencyWallet.Application.Queries.ListWallets;
 using Insert.CurrencyWallet.Requests;
 using MediatR;
@@ -47,7 +48,8 @@ public class WalletsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById([FromRoute] int id)
     {
-        return Ok("hello");
+        var response = await _mediator.Send(new GetWalletQuery(id));
+        return Ok(response.Wallet);
     }
 
     [HttpPost("{id}/deposit")]
