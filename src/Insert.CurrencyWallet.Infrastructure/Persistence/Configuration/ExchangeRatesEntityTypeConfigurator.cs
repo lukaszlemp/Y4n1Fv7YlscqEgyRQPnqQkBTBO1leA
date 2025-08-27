@@ -1,7 +1,5 @@
 ﻿using System.Text.Json;
-using System.Text.Json.Serialization;
 using Insert.CurrencyWallet.Domain.Entities;
-using Insert.CurrencyWallet.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -14,9 +12,10 @@ internal class ExchangeRatesEntityTypeConfigurator : IEntityTypeConfiguration<Ex
         builder.HasKey(c => c.Id);
 
         builder.Property(c => c.Rates)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
             .HasConversion(
                 rates => JsonSerializer.Serialize(rates, (JsonSerializerOptions?)null), 
-                json => JsonSerializer.Deserialize<List<ExchangeRateItemVo>>(json, (JsonSerializerOptions?)null)!)
+                json => JsonSerializer.Deserialize<Dictionary<string, decimal>>(json, (JsonSerializerOptions?)null)!)
             .IsRequired()
             .HasColumnType("jsonb");
     }

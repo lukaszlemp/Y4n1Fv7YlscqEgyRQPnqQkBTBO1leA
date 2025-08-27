@@ -38,6 +38,11 @@ internal class GlobalExceptionHandler : IExceptionHandler
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Domain Error",
             },
+            ApplicationException _ => new ProblemDetails()
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Application Error",
+            },
             EntityNotFoundException _ => new ProblemDetails()
             {
                 Status = StatusCodes.Status404NotFound,

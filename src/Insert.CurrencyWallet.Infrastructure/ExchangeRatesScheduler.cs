@@ -43,7 +43,7 @@ public class ExchangeRatesScheduler : BackgroundService
 
             _logger.LogInformation(LoggingEvents.ExchangeRatesSchedulerStarted, "Next run in {Delay}", delay);
             
-            //await Task.Delay(delay, stoppingToken);
+            await Task.Delay(delay, stoppingToken);
 
             try
             {

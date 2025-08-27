@@ -21,47 +21,58 @@ public class Wallet
        
     }
 
+    public Wallet(string name)
+    {
+        Name = name;
+    }
+
     public void Deposit(string currencyCode, decimal amount)
     {
-        if (BalancesMap.ContainsKey(currencyCode) == false)
+        var normalizedCode = NormalizeCode(currencyCode);
+        if (BalancesMap.ContainsKey(normalizedCode) == false)
         {
-            _balances.Add(new WalletBalance(currencyCode, amount));
+            _balances.Add(new WalletBalance(normalizedCode, amount));
             ResetBalancesMap();
             return;
         }
 
-        BalancesMap[currencyCode].Amount += amount;
+        BalancesMap[normalizedCode].Deposit(amount);
     }
 
     public void Withdraw(string currencyCode, decimal amount)
     {
-        if (BalancesMap.ContainsKey(currencyCode) == false)
+        var normalizedCode = NormalizeCode(currencyCode);
+        if (BalancesMap.ContainsKey(normalizedCode) == false)
         {
-            throw new DomainException($"Insufficient funds for currency {currencyCode}");
+            throw new DomainException($"Insufficient funds for currency {normalizedCode}");
         }
 
-        BalancesMap[currencyCode].Withdraw(amount);
+        BalancesMap[normalizedCode].Withdraw(amount);
         
-        if(BalancesMap[currencyCode].IsEmpty)
+        if(BalancesMap[normalizedCode].IsEmpty)
         {
-            _balances.Remove(BalancesMap[currencyCode]);
+            _balances.Remove(BalancesMap[normalizedCode]);
             ResetBalancesMap();
         }
     }
 
-    public void Convert(string fromCurrencyCode, string toCurrencyCode, decimal amount, ExchangeRates rates)
+    public void Convert(string currencyCodeFrom, string currencyCodeTo, decimal amount, ExchangeRates rates)
     {
-        if (BalancesMap.ContainsKey(fromCurrencyCode) == false)
+        var normalizedCodeFrom = NormalizeCode(currencyCodeFrom);
+        var normalizedCodeTo = NormalizeCode(currencyCodeTo);
+
+        if (BalancesMap.ContainsKey(normalizedCodeFrom) == false)
         {
-            throw new DomainException($"Insufficient funds for currency {fromCurrencyCode}");
+            throw new DomainException($"Insufficient funds for currency {normalizedCodeFrom}");
         }
+        
+        var targetAmount = rates.Convert(normalizedCodeFrom, normalizedCodeTo, amount);
 
-        decimal plnValue = rates.ToPLN(fromCurrencyCode, amount);
-        decimal targetAmount = rates.FromPLN(toCurrencyCode, plnValue);
-
-        Withdraw(fromCurrencyCode, amount);
-        Deposit(toCurrencyCode, targetAmount);
+        Withdraw(normalizedCodeFrom, amount);
+        Deposit(normalizedCodeTo, targetAmount);
     }
 
     private void ResetBalancesMap() => _balancesMap = null;
+
+    public static string NormalizeCode(string currencyCode) => currencyCode.ToUpper();
 }

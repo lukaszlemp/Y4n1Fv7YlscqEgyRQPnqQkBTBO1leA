@@ -18,13 +18,22 @@ public class WalletBalance
     {
         if (initialAmount <= 0)
         {
-            throw new DomainException("Initial amount of wallet balance must be greather than 0");
+            throw new DomainException("Initial amount of wallet balance must be greater than 0");
         }
 
         CurrencyCode = currencyCode;
+        Amount = Math.Round(initialAmount, 2);
     }
 
-    public void Deposit(decimal amount) => Amount += amount;
+    public void Deposit(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            throw new DomainException("Deposit amount must be greater than 0");
+        }
+
+        Amount += Math.Round(amount, 2);
+    }
 
     public void Withdraw(decimal amount)
     {
@@ -33,6 +42,6 @@ public class WalletBalance
             throw new DomainException($"Insufficient funds for currency {CurrencyCode}");
         }
 
-        Amount =- amount;
+        Amount -= Math.Round(amount, 2);
     }
 }

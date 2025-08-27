@@ -6,5 +6,6 @@ namespace Insert.CurrencyWallet.Application.Services;
 public interface IExchangeRatesService
 {
     Task UpdateExchangeRates(ExchangeRatesDto newExchangeRates, CancellationToken cancellationToken = default);
-    ValueTask<ExchangeRates> GetRatesExchangeRates();
+    ValueTask<ExchangeRates> GetExchangeRates();
+    ValueTask<bool> ContainsExchangeRate(string currencyCode);
 }

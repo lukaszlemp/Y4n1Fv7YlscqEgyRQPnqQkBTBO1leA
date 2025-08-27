@@ -1,3 +1,3 @@
 ﻿namespace Insert.CurrencyWallet.Application.Contracts;
 
-public record ExchangeRateItemDto(string Currency, string Code, decimal Mid);
+public record ExchangeRateItemDto(string Code, decimal Mid);

@@ -22,17 +22,17 @@ internal class ExchangeRatesService : IExchangeRatesService
         await using var childScope = _lifetimeScope.BeginLifetimeScope();
         var exchangeRatesRepository = childScope.Resolve<IExchangeRatesRepository>();
         var uow = childScope.Resolve<IUnitOfWork>();
-
-        var newEntityObj = newExchangeRates.ToEntity();
+        
         var currentExchangeRates = await exchangeRatesRepository.GetExchangeRates(cancellationToken);
         if (currentExchangeRates is null)
         {
+            var newEntityObj = newExchangeRates.ToEntity();
             currentExchangeRates = newEntityObj;
             await exchangeRatesRepository.Add(currentExchangeRates, cancellationToken);
         }
-        else if (currentExchangeRates.Date != newEntityObj.Date) //Do update only when there are new exchange rates
+        else if (currentExchangeRates.Date != newExchangeRates.EffectiveDate) //Do update only when there are new exchange rates
         {
-            currentExchangeRates.UpdateRates(newEntityObj.Date, newEntityObj.Rates);
+            currentExchangeRates.UpdateRates(newExchangeRates.EffectiveDate, newExchangeRates.Rates.ToDictionary(p => p.Code, p => p.Mid));
             exchangeRatesRepository.Update(currentExchangeRates);
         }
 
@@ -41,8 +41,7 @@ internal class ExchangeRatesService : IExchangeRatesService
         await uow.SaveChangesAsync(cancellationToken);
     }
 
-
-    public async ValueTask<ExchangeRates> GetRatesExchangeRates()
+    public async ValueTask<ExchangeRates> GetExchangeRates()
     {
         if (_cachedExchangeRates is not null)
         {
@@ -62,5 +61,11 @@ internal class ExchangeRatesService : IExchangeRatesService
         _cachedExchangeRates = entity.ToDto();
 
         return entity;
+    }
+
+    public async ValueTask<bool> ContainsExchangeRate(string currencyCode)
+    {
+        var exchangeRates = await GetExchangeRates();
+        return exchangeRates.Rates.ContainsKey(Wallet.NormalizeCode(currencyCode));
     }
 }

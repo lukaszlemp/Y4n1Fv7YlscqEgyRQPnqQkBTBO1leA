@@ -13,13 +13,17 @@ internal class WalletRepository : IWalletRepository
         _dbContext = dbContext;
     }
 
-    public async Task<IEnumerable<Wallet>> GetWallets(CancellationToken cancellationToken = default)
+    public async Task<List<Wallet>> GetWallets(CancellationToken cancellationToken = default)
     {
         return await _dbContext.Wallets
             .AsNoTracking()
             .Include(p => p.Balances)
             .ToListAsync(cancellationToken);
     }
+
+    public Task<bool> CheckWalletExists(string name, CancellationToken cancellationToken = default) 
+        => _dbContext.Wallets
+            .AnyAsync(p => p.Name == name, cancellationToken);
 
     public async Task<Wallet?> GetById(int id, CancellationToken cancellationToken = default)
     {
@@ -33,5 +37,6 @@ internal class WalletRepository : IWalletRepository
             .AddAsync(wallet, cancellationToken);
 
     public void Update(Wallet wallet)
-        => _dbContext.Wallets.Update(wallet);
+        => _dbContext.Wallets
+            .Update(wallet);
 }
