@@ -45,6 +45,80 @@ namespace Insert.CurrencyWallet.Infrastructure.SchemaMigrations.Migrations
 
                     b.ToTable("exchange_rates", (string)null);
                 });
+
+            modelBuilder.Entity("Insert.CurrencyWallet.Domain.Entities.Wallet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_wallets");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_wallets_name");
+
+                    b.ToTable("wallets", (string)null);
+                });
+
+            modelBuilder.Entity("Insert.CurrencyWallet.Domain.Entities.WalletBalance", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric")
+                        .HasColumnName("amount");
+
+                    b.Property<string>("CurrencyCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("currency_code");
+
+                    b.Property<int>("WalletId")
+                        .HasColumnType("integer")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_wallet_balances");
+
+                    b.HasIndex("WalletId")
+                        .HasDatabaseName("ix_wallet_balances_wallet_id");
+
+                    b.HasIndex("WalletId", "CurrencyCode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_wallet_balances_wallet_id_currency_code");
+
+                    b.ToTable("wallet_balances", (string)null);
+                });
+
+            modelBuilder.Entity("Insert.CurrencyWallet.Domain.Entities.WalletBalance", b =>
+                {
+                    b.HasOne("Insert.CurrencyWallet.Domain.Entities.Wallet", null)
+                        .WithMany("Balances")
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_wallet_balances_wallets_wallet_id");
+                });
+
+            modelBuilder.Entity("Insert.CurrencyWallet.Domain.Entities.Wallet", b =>
+                {
+                    b.Navigation("Balances");
+                });
 #pragma warning restore 612, 618
         }
     }
