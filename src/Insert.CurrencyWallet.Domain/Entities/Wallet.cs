@@ -15,8 +15,7 @@ public class Wallet
     public string Name { get; private set; }
 
     public ICollection<WalletBalance> Balances => _balances.AsReadOnly(); //block direct operation on balances outside the aggregate root
-   
-
+    
     private Wallet()
     {
        

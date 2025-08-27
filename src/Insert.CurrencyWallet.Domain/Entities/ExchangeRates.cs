@@ -10,7 +10,7 @@ public class ExchangeRates
 
     public DateTime Date { get; private set; }
 
-    public List<ExchangeRateItemVo> Rates { get; private set; } = new();
+    public List<ExchangeRateItemVo> Rates { get; private set; } = [];
 
     private Dictionary<string, decimal> RatesToPln => (_ratesToPln ??= Rates.ToDictionary(r => r.Code, r => r.Rate));
 

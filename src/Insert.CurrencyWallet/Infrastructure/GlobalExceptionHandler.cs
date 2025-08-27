@@ -1,6 +1,8 @@
 using Insert.CurrencyWallet.Domain;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System;
 
 namespace Insert.CurrencyWallet.Infrastructure;
 
@@ -19,31 +21,43 @@ internal class GlobalExceptionHandler : IExceptionHandler
     {
         _logger.LogError(exception, "Unhandled exception occurred while processing request to {Path}", httpContext.Request.Path);
 
+        var problemDetails = CreateProblemDetails(exception);
+        problemDetails.Instance = httpContext.Request.Path;
+
+        await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
+
+        return true;
+    }
+
+    private ProblemDetails CreateProblemDetails(Exception exception)
+    {
         var problemDetails = exception switch
         {
-            DomainException de => new ProblemDetails()
+            DomainException _ => new ProblemDetails()
             {
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Domain Error",
-                Detail = de.Message,
-                Instance = httpContext.Request.Path
+            },
+            EntityNotFoundException _ => new ProblemDetails()
+            {
+                Status = StatusCodes.Status404NotFound,
+                Title = "Not Found",
             },
             _ => new ProblemDetails()
             {
                 Status = StatusCodes.Status500InternalServerError,
                 Title = "Error",
-                Instance = httpContext.Request.Path
             }
         };
+        problemDetails.Detail = exception.Message;
 
-        if (_env.IsDevelopment())
+        if (_env.IsDevelopment()) //overwrite details in development environment
         {
             problemDetails.Title = exception.Message;
             problemDetails.Detail = exception.StackTrace;
         }
 
-        await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
-
-        return true;
+   
+        return problemDetails;
     }
 };

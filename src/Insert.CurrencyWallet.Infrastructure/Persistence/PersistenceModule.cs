@@ -61,5 +61,9 @@ internal class PersistenceModule : Module
         builder.RegisterType<ExchangeRatesRepository>()
             .As<IExchangeRatesRepository>()
             .InstancePerLifetimeScope();
+
+        builder.RegisterType<WalletRepository>()
+            .As<IWalletRepository>()
+            .InstancePerLifetimeScope();
     }
 }
