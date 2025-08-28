@@ -1,4 +1,4 @@
-﻿namespace Insert.CurrencyWallet.Application;
+﻿namespace Insert.CurrencyWallet.Application.Abstractions;
 
 public interface IUnitOfWork
 {
