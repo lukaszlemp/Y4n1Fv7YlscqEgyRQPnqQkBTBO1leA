@@ -27,21 +27,30 @@ public class WalletBalance
 
     public void Deposit(decimal amount)
     {
-        if (amount <= 0)
+        var changeValue = Math.Round(amount, CurrencyIso4217Helper.GetCurrencyDecimals(CurrencyCode));
+
+        if (changeValue <= 0)
         {
             throw new DomainException("Deposit amount must be greater than 0");
         }
 
-        Amount += Math.Round(amount, CurrencyIso4217Helper.GetCurrencyDecimals(CurrencyCode));
+        Amount += changeValue;
     }
 
     public void Withdraw(decimal amount)
     {
-        if (Amount < amount)
+        var changeValue = Math.Round(amount, CurrencyIso4217Helper.GetCurrencyDecimals(CurrencyCode));
+
+        if (changeValue <= 0)
+        {
+            throw new DomainException("Withdraw amount must be greater than 0");
+        }
+
+        if (Amount < changeValue)
         {
             throw new DomainException($"Insufficient funds for currency {CurrencyCode}");
         }
 
-        Amount -= Math.Round(amount, CurrencyIso4217Helper.GetCurrencyDecimals(CurrencyCode));
+        Amount -= changeValue;
     }
 }

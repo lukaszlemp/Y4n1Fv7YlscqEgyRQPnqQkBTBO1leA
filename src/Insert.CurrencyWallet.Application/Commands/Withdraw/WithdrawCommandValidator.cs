@@ -1,10 +1,9 @@
 ﻿using FluentValidation;
-using Insert.CurrencyWallet.Application.Commands.Deposit;
 using Insert.CurrencyWallet.Application.Validation;
 
 namespace Insert.CurrencyWallet.Application.Commands.Withdraw;
 
-internal class WithdrawCommandValidator : AbstractValidator<DepositCommand>
+internal class WithdrawCommandValidator : AbstractValidator<WithdrawCommand>
 {
     public WithdrawCommandValidator()
     {

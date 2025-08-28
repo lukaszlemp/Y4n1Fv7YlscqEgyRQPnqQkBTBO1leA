@@ -22,7 +22,7 @@ internal class GlobalExceptionHandler : IExceptionHandler
 
         var problemDetails = CreateProblemDetails(exception);
         problemDetails.Instance = httpContext.Request.Path;
-
+        httpContext.Response.StatusCode = problemDetails.Status!.Value;
         await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
         return true;

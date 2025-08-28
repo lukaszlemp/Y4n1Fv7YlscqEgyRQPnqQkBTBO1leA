@@ -19,7 +19,7 @@ Napisać aplikację, która:
 
 ## Komenatrz
 
-Pisząc tę aplikację chciałem zaprezentować swoje podejście do budowy projektu i pisania kodu. **Chcę zaznaczyć, mam świaodmość, że to nieduży program i nie chciałbym zostać posądzony o overengineering** jak na taką wielkość aplikacji, bo oczywuiście da się ją zamknąć w projekcie. Uznałem, że nawet na tyle prosta aplikacja może być polem do zaprezentowania się.
+Pisząc tę aplikację chciałem zaprezentować swoje podejście do budowy projektu i pisania kodu. **Chcę zaznaczyć, mam świaodmość, że to nieduży program i nie chciałbym zostać posądzony o overengineering** jak na taką wielkość aplikacji, bo oczywiście da się ją zamknąć w jednym projekcie. Uznałem, że nawet na tyle prosta aplikacja może być polem do zaprezentowania się.
 Aplikacja jest przygotowana pod łatwe uruchomienie lokalne, w środowisku developerskim lub co najwyżej testowym i nie powinna w taki sposób być deployowana na produkcję, o czym w paru miejscach wspominam niżej.
 
 ---
@@ -36,7 +36,7 @@ Aplikacja jest przygotowana pod łatwe uruchomienie lokalne, w środowisku devel
 
 ## Uruchomienie
 
-Aplikacja jest uruchamiana w kontenerze Docker. Opróćz samego doku dołączyłem kontener z bazą danych PostgreSQL oraz pgAdmin jesli chcielibyście zajrzeć łatwo odbazy (ale można tam się podpiąć dowolbym BD mangerem - dostępy niżej). Aby uruchamić aplikację na komputerze musi być zainstalowany Docker.
+Aplikacja jest uruchamiana w kontenerze Docker. Opróćz samego doku dołączyłem kontener z bazą danych PostgreSQL oraz pgAdmin jesli chcielibyście zajrzeć łatwo do bazy (ale można tam się podpiąć dowolbym DB mangerem - dostępy niżej). Aby uruchamić aplikację na komputerze musi być zainstalowany Docker.
 
 Uruchomienie odbywa się poprzez wywołanie poniższego polecenia z katalogu solucji:
 ```bash
