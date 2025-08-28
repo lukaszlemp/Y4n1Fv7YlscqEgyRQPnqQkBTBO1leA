@@ -43,6 +43,7 @@ COPY --from=publish /app/publish .
 COPY --from=migrations_build /app/migrations ./migrations
 COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
+RUN apt-get update && apt-get install -y postgresql-client && rm -rf /var/lib/apt/lists/* #need to install pgclient to call 
 
 USER $APP_UID
 

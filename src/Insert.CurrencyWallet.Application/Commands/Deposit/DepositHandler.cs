@@ -47,7 +47,7 @@ internal class DepositHandler : IRequestHandler<DepositCommand, DepositResponse>
         _walletRepository.Update(wallet);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        _logger.LogInformation(LoggingEvents.WalletBalanceChanged, $"Successful deposit ({request.Amount} {request.CurrencyCode}) for wallet {wallet.Name}");
+        _logger.LogInformation(LoggingEvents.WalletBalanceChanged, $"Successful deposit ({request.Amount} {request.CurrencyCode}) for wallet {{walletName}}", wallet.Name);
 
         return new DepositResponse(wallet.ToDto());
     }

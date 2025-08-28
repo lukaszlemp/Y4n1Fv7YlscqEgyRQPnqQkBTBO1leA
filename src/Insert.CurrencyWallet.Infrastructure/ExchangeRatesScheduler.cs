@@ -2,7 +2,9 @@
 using Insert.CurrencyWallet.Application.Abstractions;
 using Insert.CurrencyWallet.Application.Services;
 using Insert.CurrencyWallet.Domain;
+using Insert.CurrencyWallet.Infrastructure.Persistence;
 using Insert.CurrencyWallet.Infrastructure.Settings;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -31,24 +33,18 @@ public class ExchangeRatesScheduler : BackgroundService
 
         while (stoppingToken.IsCancellationRequested == false)
         {
-            var now = DateTime.Now;
-            var todayTarget = now.Date + _exchangeRatesSettings.SchedulerTime;
-
-            var delay = todayTarget - now;
-            if (delay < TimeSpan.Zero)
+            var isFirstPopulationNeeded = await IsInitialPopulationNeeded(stoppingToken);
+            if (isFirstPopulationNeeded == false)
             {
-                delay = todayTarget.AddDays(1) - now;
+                var delay = GetNexRunTimespan();
+                await Task.Delay(delay, stoppingToken);
             }
-
-            _logger.LogInformation(LoggingEvents.ExchangeRatesSchedulerStarted, "Next run in {Delay}", delay);
-            
-            await Task.Delay(delay, stoppingToken);
 
             try
             {
                 await UpdateExchangeRates(stoppingToken);
 
-                _logger.LogInformation("Successfully called endpoint at {Time}", DateTime.Now);
+                _logger.LogInformation($"Successfully called endpoint at {DateTime.Now}");
             }
             catch (Exception ex)
             {
@@ -68,5 +64,35 @@ public class ExchangeRatesScheduler : BackgroundService
 
         var exchangeRatesService = childScope.Resolve<IExchangeRatesService>();
         await exchangeRatesService.UpdateExchangeRates(exchangeRates, stoppingToken);
+    }
+
+    private async Task<bool> IsInitialPopulationNeeded(CancellationToken stoppingToken)
+    {
+        await using var childScope = _lifetimeScope.BeginLifetimeScope();
+        var dbContext = childScope.Resolve<CurrencyWalletDbContext>();
+
+        var exchangeRatesExists = await dbContext.ExchangeRates.AnyAsync(stoppingToken);
+        if (exchangeRatesExists == false)
+        {
+            _logger.LogInformation(LoggingEvents.ExchangeRatesSchedulerStarted, "Populating initial exchange rates...");
+        }
+
+        return exchangeRatesExists == false;
+    }
+
+    private TimeSpan GetNexRunTimespan()
+    {
+        var now = DateTime.Now;
+        var todayTarget = now.Date + _exchangeRatesSettings.SchedulerTime;
+
+        var delay = todayTarget - now;
+        if (delay < TimeSpan.Zero)
+        {
+            delay = todayTarget.AddDays(1) - now;
+        }
+
+        _logger.LogInformation(LoggingEvents.ExchangeRatesSchedulerStarted, $"Next run in {delay}");
+
+        return delay;
     }
 }

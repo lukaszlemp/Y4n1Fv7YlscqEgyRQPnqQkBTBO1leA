@@ -56,7 +56,7 @@ internal class ConvertHandler : IRequestHandler<ConvertCommand, ConvertResponse>
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
 
-        _logger.LogInformation(LoggingEvents.WalletBalanceChanged, $"Successful convert ({request.Amount} {request.CurrencyCodeFrom} to {request.CurrencyCodeTo}) for wallet {wallet.Name}");
+        _logger.LogInformation(LoggingEvents.WalletBalanceChanged, $"Successful convert ({request.Amount} {request.CurrencyCodeFrom} to {request.CurrencyCodeTo}) for wallet {{walletName}}", wallet.Name);
 
         return new ConvertResponse(wallet.ToDto());
     }

@@ -34,7 +34,7 @@ internal class CreateWalletHandler : IRequestHandler<CreateWalletCommand, Create
         await _walletRepository.Add(newWallet, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        _logger.LogInformation(LoggingEvents.WalletCreated, $"Wallet {request.Name} successfully created");
+        _logger.LogInformation(LoggingEvents.WalletCreated, "Wallet {walletName} successfully created", request.Name);
 
         return new CreateWalletResponse(newWallet.Id);
     }
