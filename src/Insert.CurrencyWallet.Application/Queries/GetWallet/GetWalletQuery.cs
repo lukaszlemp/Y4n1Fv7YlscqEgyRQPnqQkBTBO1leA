@@ -1,5 +1,4 @@
-﻿using Insert.CurrencyWallet.Application.Queries.ListWallets;
-using MediatR;
+﻿using MediatR;
 
 namespace Insert.CurrencyWallet.Application.Queries.GetWallet;
 

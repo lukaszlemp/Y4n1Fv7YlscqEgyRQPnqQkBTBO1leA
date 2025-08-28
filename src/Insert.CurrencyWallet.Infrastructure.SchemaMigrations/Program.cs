@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 Console.WriteLine("Migrations runner loaded.");
 
-var connectionString = args[0];//"ArgsParser.GetConnectionStringArguments(args);
+var connectionString = args[0];
 if (connectionString is null)
 {
     throw new ArgumentException(nameof(args));
@@ -11,8 +11,6 @@ if (connectionString is null)
 
 var migrationsRunnerFactory = new MigrationsRunnerFactory();
 using var walletDbContext = migrationsRunnerFactory.CreateDbContext(connectionString);
-
-walletDbContext.Database.EnsureCreated();
 
 var pendingMigrations = walletDbContext.Database.GetPendingMigrations().ToList();
 if (pendingMigrations.Any())

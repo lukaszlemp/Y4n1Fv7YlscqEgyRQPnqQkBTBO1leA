@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-
-namespace Insert.CurrencyWallet.Domain.Entities;
+﻿namespace Insert.CurrencyWallet.Domain.Entities;
 
 public class Wallet
 {
@@ -12,7 +10,7 @@ public class Wallet
 
     public int Id { get; private set; }
 
-    public string Name { get; private set; }
+    public string Name { get; private set; } = default!; //this property will be set by EF
 
     public ICollection<WalletBalance> Balances => _balances.AsReadOnly(); //block direct operation on balances outside the aggregate root
     

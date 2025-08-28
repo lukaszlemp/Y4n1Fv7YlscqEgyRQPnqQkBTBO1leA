@@ -46,6 +46,5 @@ public class ExchangeRates
         {
             _rates.Add(plnCode, 1);
         }
-        
     } 
 }

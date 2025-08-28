@@ -1,5 +1,4 @@
-﻿using Insert.CurrencyWallet.Application.Commands.Withdraw;
-using MediatR;
+﻿using MediatR;
 
 namespace Insert.CurrencyWallet.Application.Commands.Convert;
 

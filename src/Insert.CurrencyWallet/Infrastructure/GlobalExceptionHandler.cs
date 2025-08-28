@@ -1,8 +1,6 @@
 using Insert.CurrencyWallet.Domain;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System;
 using FluentValidation;
 
 namespace Insert.CurrencyWallet.Infrastructure;

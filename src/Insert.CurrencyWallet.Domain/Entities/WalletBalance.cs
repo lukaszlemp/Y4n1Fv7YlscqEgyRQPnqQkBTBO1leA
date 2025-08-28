@@ -3,9 +3,9 @@
 public class WalletBalance
 {
     public int Id { get; private set; }
-    public int WalletId { get; internal set; }
-    public string CurrencyCode { get; internal set; }
-    public decimal Amount { get; internal set; }
+    public int WalletId { get; private set; }
+    public string CurrencyCode { get; private set; } = default!;
+    public decimal Amount { get; private set; }
 
     public bool IsEmpty => Amount == 0;
 
@@ -22,7 +22,7 @@ public class WalletBalance
         }
 
         CurrencyCode = currencyCode;
-        Amount = Math.Round(initialAmount, 2);
+        Amount = Math.Round(initialAmount, CurrencyIso4217Helper.GetCurrencyDecimals(CurrencyCode));
     }
 
     public void Deposit(decimal amount)

@@ -4,7 +4,6 @@ using Autofac.Extensions.DependencyInjection;
 using Insert.CurrencyWallet.Infrastructure;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.OpenApi.Models;
-using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,7 +22,6 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 
-
 builder.Services.AddApiVersioning(options =>
 {
     options.DefaultApiVersion = new ApiVersion(1, 0);
@@ -38,7 +36,6 @@ builder.Services.AddApiVersioning(options =>
     options.GroupNameFormat = "'v'VVV";
     options.SubstituteApiVersionInUrl = true;
 });
-
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -57,7 +54,6 @@ app.UseExceptionHandler();
 app.UseHttpsRedirection();
 
 //        app.UseAuthorization();
-
 
 app.MapControllers();
 

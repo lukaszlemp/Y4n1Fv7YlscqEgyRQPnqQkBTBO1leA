@@ -1,5 +1,3 @@
-# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
-
 # This stage is used when running from VS in fast mode (Default for Debug configuration)
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 USER $APP_UID
@@ -7,24 +5,46 @@ WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-
-# This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+
 COPY ["src/Insert.CurrencyWallet/Insert.CurrencyWallet.csproj", "src/Insert.CurrencyWallet/"]
 RUN dotnet restore "./src/Insert.CurrencyWallet/Insert.CurrencyWallet.csproj"
-COPY . .
+
+COPY ["src/Insert.CurrencyWallet.Infrastructure.SchemaMigrations/Insert.CurrencyWallet.Infrastructure.SchemaMigrations.csproj", "src/Insert.CurrencyWallet.Infrastructure.SchemaMigrations/"]
+RUN dotnet restore "./src/Insert.CurrencyWallet.Infrastructure.SchemaMigrations/Insert.CurrencyWallet.Infrastructure.SchemaMigrations.csproj"
+
+COPY src ./src
+COPY tests /tests
+
 WORKDIR "/src/src/Insert.CurrencyWallet"
 RUN dotnet build "./Insert.CurrencyWallet.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-# This stage is used to publish the service project to be copied to the final stage
+FROM build AS test
+RUN find /tests -name "*.csproj" -print0 | xargs -0 -n1 dotnet test -c $BUILD_CONFIGURATION
+
 FROM build AS publish
-ARG BUILD_CONFIGURATION=Release
+WORKDIR /src/src/Insert.CurrencyWallet
 RUN dotnet publish "./Insert.CurrencyWallet.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+FROM build AS migrations_build
+WORKDIR "/src/src/Insert.CurrencyWallet.Infrastructure.SchemaMigrations"
+RUN dotnet publish "./Insert.CurrencyWallet.Infrastructure.SchemaMigrations.csproj" -c $BUILD_CONFIGURATION -o /app/migrations
+
+
 FROM base AS final
 WORKDIR /app
+
+USER root
+
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Insert.CurrencyWallet.dll"]
+COPY --from=migrations_build /app/migrations ./migrations
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+USER $APP_UID
+
+ENTRYPOINT ["/app/entrypoint.sh"]
+#ENTRYPOINT ["dotnet", "Insert.CurrencyWallet.dll"]

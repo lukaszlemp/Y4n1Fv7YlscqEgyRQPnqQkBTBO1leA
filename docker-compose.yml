@@ -30,9 +30,11 @@ services:
       dockerfile: src/Insert.CurrencyWallet/Dockerfile
     ports:
       - "8080:8080"
-      - "8081:8081"
     environment:
-        - ASPNETCORE_URLS=http://+:8080
+      DB_CONNECTION: Host=postgres;Port=5432;Database=currency_wallet;Username=dbuser;Password=dbpassword
+      ASPNETCORE_URLS: http://+:8080
+    depends_on:
+      - postgres
 
 volumes:
   pgdata:
