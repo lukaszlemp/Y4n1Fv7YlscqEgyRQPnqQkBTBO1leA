@@ -1,4 +1,5 @@
-﻿using Insert.CurrencyWallet.Application.Commands.Deposit;
+﻿using Insert.CurrencyWallet.Application.Abstractions;
+using Insert.CurrencyWallet.Application.Commands.Deposit;
 using Insert.CurrencyWallet.Application.Mapping;
 using Insert.CurrencyWallet.Domain;
 using Insert.CurrencyWallet.Domain.Entities;

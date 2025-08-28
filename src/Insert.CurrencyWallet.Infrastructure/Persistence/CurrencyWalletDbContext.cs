@@ -1,4 +1,4 @@
-﻿using Insert.CurrencyWallet.Application;
+﻿using Insert.CurrencyWallet.Application.Abstractions;
 using Insert.CurrencyWallet.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 

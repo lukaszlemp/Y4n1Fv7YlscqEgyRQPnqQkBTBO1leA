@@ -1,4 +1,5 @@
-﻿using Insert.CurrencyWallet.Domain;
+﻿using Insert.CurrencyWallet.Application.Abstractions;
+using Insert.CurrencyWallet.Domain;
 using Insert.CurrencyWallet.Domain.Entities;
 using Insert.CurrencyWallet.Domain.Repository;
 using MediatR;

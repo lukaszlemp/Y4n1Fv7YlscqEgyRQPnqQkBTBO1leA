@@ -86,7 +86,7 @@ W tej warstwie dostarczone są też abstrakcje repozytoriów, oczywiście bez im
 - **Insert.CurrencyWallet** - Odpowiada za zewnętrzną warstwę. Zawiera implementacje kontrolerów, przygotowanych pod wersjonowanie, start hosta, podmianę standardowego DI na Autofac, oraz obiekty DTO requestów.
 - **Insert.CurrencyWallet.Infrastuture** - druga zewnętrzna warstwa zaierajace techniczne szczegoły implementacji;
     - dostęp do danych: implementacje repozytoriów, Unit Of Work, konfiguiracja mapowania ORM - tu uzyty EFCore.
-    - implementacja zewnętrznego API clienta NBP
+    - implementacja zewnętrznego API clienta NBP wraz z HostedService, który cyklicznie raz na dobę (za wyjątkiem pierwszego pobrania) pobiera waluty (godzina pobierania jest w pliku appsettings.json). HttpCliuent jest skonfigurowany do trzykrotnego ponawiania pobrania kursów walut w przypadku wystąpienia HttpRequestException albo zwróćenia kodu 5XX/408.
     - settingsy
     - agrgacja modułów DI
 

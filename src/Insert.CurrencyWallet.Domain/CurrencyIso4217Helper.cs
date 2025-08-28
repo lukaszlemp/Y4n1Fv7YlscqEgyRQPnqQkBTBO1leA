@@ -1,7 +1,10 @@
 ﻿namespace Insert.CurrencyWallet.Domain;
 
+//handle decimals count for non-standard currencies
 public static class CurrencyIso4217Helper
 {
+    private const int DefaultCurrencyDecimals = 2;
+
     private static readonly Dictionary<string, int> NonStandardCurrencyDecimals = new()
     {
         ["JPY"] = 0,  
@@ -22,5 +25,5 @@ public static class CurrencyIso4217Helper
     };
 
     public static int GetCurrencyDecimals(string currencyCode) 
-        => NonStandardCurrencyDecimals.GetValueOrDefault(currencyCode, 2);
+        => NonStandardCurrencyDecimals.GetValueOrDefault(currencyCode, DefaultCurrencyDecimals);
 }

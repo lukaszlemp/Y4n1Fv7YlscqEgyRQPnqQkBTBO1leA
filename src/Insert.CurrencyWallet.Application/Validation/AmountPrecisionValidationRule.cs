@@ -16,8 +16,6 @@ internal static class AmountPrecisionValidationRule
             {
                 var currencyCode = currencyCodeFunc(obj);
                 var currencyDecimals = CurrencyIso4217Helper.GetCurrencyDecimals(currencyCode);
-
-                var minCurrencyUnit = (decimal)Math.Pow(0.1, currencyDecimals);
                 
                 var scaleOk = amount == Math.Round(amount, currencyDecimals);
 
@@ -26,6 +24,7 @@ internal static class AmountPrecisionValidationRule
                     return amount > 0 && scaleOk;
                 }
 
+                var minCurrencyUnit = (decimal)Math.Pow(0.1, currencyDecimals);
                 return amount >= minCurrencyUnit && scaleOk;
             })
             .WithMessage(obj =>

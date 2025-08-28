@@ -7,8 +7,8 @@ internal class ConvertCommandValidator : AbstractValidator<ConvertCommand>
 {
     public ConvertCommandValidator()
     {
-        this.RuleLevelCascadeMode = CascadeMode.Stop;
-        this.ClassLevelCascadeMode = CascadeMode.Stop;
+        RuleLevelCascadeMode = CascadeMode.Stop;
+        ClassLevelCascadeMode = CascadeMode.Stop;
 
         RuleFor(x => x.WalletId)
             .GreaterThan(0);
@@ -18,7 +18,6 @@ internal class ConvertCommandValidator : AbstractValidator<ConvertCommand>
 
         RuleFor(x => x.CurrencyCodeTo)
             .NotEmpty()
-            
             .NotEqual(x => x.CurrencyCodeFrom)
             .WithMessage("Conversion must be between different currencies");
      

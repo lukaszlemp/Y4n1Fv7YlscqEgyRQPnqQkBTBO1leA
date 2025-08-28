@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using Insert.CurrencyWallet.Application.Abstractions;
 using Insert.CurrencyWallet.Application.Contracts;
 using Insert.CurrencyWallet.Application.Mapping;
 using Insert.CurrencyWallet.Domain.Entities;

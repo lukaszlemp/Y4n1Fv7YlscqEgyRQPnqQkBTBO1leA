@@ -8,8 +8,8 @@ internal class WithdrawCommandValidator : AbstractValidator<DepositCommand>
 {
     public WithdrawCommandValidator()
     {
-        this.RuleLevelCascadeMode = CascadeMode.Stop;
-        this.ClassLevelCascadeMode = CascadeMode.Stop;
+        RuleLevelCascadeMode = CascadeMode.Stop;
+        ClassLevelCascadeMode = CascadeMode.Stop;
 
         RuleFor(x => x.WalletId)
             .GreaterThan(0);

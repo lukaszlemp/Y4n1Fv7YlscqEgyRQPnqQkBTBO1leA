@@ -1,5 +1,5 @@
 ﻿using Autofac;
-using Insert.CurrencyWallet.Application;
+using Insert.CurrencyWallet.Application.Abstractions;
 using Insert.CurrencyWallet.Domain.Repository;
 using Insert.CurrencyWallet.Infrastructure.Persistence.Repository;
 using Insert.CurrencyWallet.Infrastructure.Settings;

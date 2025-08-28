@@ -1,4 +1,5 @@
 using FluentAssertions;
+using Insert.CurrencyWallet.Application.Abstractions;
 using Insert.CurrencyWallet.Application.Commands.CreateWallet;
 using Insert.CurrencyWallet.Domain;
 using Insert.CurrencyWallet.Domain.Entities;
